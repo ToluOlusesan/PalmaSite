@@ -99,7 +99,7 @@ export const products: Record<ProductId, Product> = {
     blurb:
       "Keep images, video, screenshots and links together while you work out the visual direction. Move them around until you can see what belongs, then frame the strongest references into directions or a storyboard.",
     status: "available",
-    version: "1.4.1",
+    version: "1.5.1",
     downloadUrl:
       "https://github.com/ToluOlusesan/PalmaStudio/releases/latest/download/Palma-Setup.exe",
     guideUrl: "/Palma-User-Guide.pdf",
@@ -122,7 +122,7 @@ export const products: Record<ProductId, Product> = {
     blurb:
       "A simple writing app for notes, plans and drafts.",
     status: "available",
-    version: "0.3.0",
+    version: "0.3.2",
     /**
      * The same shape as Canvas's, and stable for the same reason: the release
      * carries an asset under this exact name every time, so shipping a build
@@ -197,8 +197,8 @@ export const compare: CompareRow[] = [
   },
   {
     label: "What it holds",
-    canvas: "Images, video, screenshots, comments, frames",
-    note: "Text blocks, headings, tasks, stickies, links between pages — and Word documents",
+    canvas: "Images, video, screenshots, notes, colour swatches, frames",
+    note: "Text blocks, headings, tasks, stickies, links between pages — Word documents, and PDFs to read beside them",
   },
   {
     label: "You leave with",
@@ -274,7 +274,7 @@ export const steps: Step[] = [
     n: "02",
     title: "Find the thread in frames",
     blurb:
-      "Frame the strongest references into named directions — colour, type, material, motion, composition, or whatever the project needs — then compare two side by side.",
+      "Frame the strongest references into named directions — colour, type, material, motion, composition, or whatever the project needs — and save each one’s colours as a palette.",
   },
   {
     id: "storyboard",
@@ -288,7 +288,7 @@ export const steps: Step[] = [
     n: "04",
     title: "Share the thinking",
     blurb:
-      "Export a PNG or PDF, light or dark — the board as it stands, or a process brief with your notes and comments.",
+      "Export a PNG or PDF, light or dark — the board as it stands, or a process brief with your notes.",
   },
 ];
 
@@ -310,6 +310,39 @@ export type ReleaseNote = {
 };
 
 export const canvasReleases: ReleaseNote[] = [
+  {
+    version: "1.5.1",
+    date: "December 2026",
+    headline: "Palettes from your pictures, labels, and tools in a dock.",
+    groups: [
+      {
+        kind: "new",
+        items: [
+          "Select a picture or a frame and its palette appears under it. Click a colour to save it as a swatch, collected in a palette frame beside the source.",
+          "An eyedropper in the dock (or press I) samples any colour on screen into a swatch.",
+          "Labels: double-click the board for bare text with no card. Drag a handle to size the text.",
+          "Break a link by dragging either end off onto empty board, or Alt-click it.",
+          "Rearrange pictures inside a frame by dragging them, or drag them out to free them.",
+        ],
+      },
+      {
+        kind: "refined",
+        items: [
+          "The board’s tools float in a dock along its bottom edge, and the sidebar lists every project.",
+          "Notes come in paper, ink and six marker colours, and their text scales when you drag a corner.",
+          "Frames are easier to see, resize from their own edges, and right-click menus spring open from the cursor.",
+          "Pinch zoom is much faster, and clips Chromium can’t play are converted on the spot.",
+          "Comments and the side-by-side Compare view are gone: every existing comment became a note, so nothing was lost.",
+        ],
+      },
+      {
+        kind: "fixed",
+        items: [
+          "Exports draw the board as it looks again — frames, links, labels and clips included.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.4.1",
     date: "November 2026",
@@ -506,6 +539,35 @@ export const canvasReleases: ReleaseNote[] = [
 ];
 
 export const noteReleases: ReleaseNote[] = [
+  {
+    version: "0.3.2",
+    date: "December 2026",
+    headline: "Read a PDF beside the page, and page view on real paper.",
+    groups: [
+      {
+        kind: "new",
+        items: [
+          "PDFs open in a column beside the page you’re writing. Drag the edge to resize, or expand it to read over the whole window — your place is kept.",
+          "Drop a PDF anywhere on the window to open it. PDFs you’ve read lately are in the File menu, and the web version reads PDFs too.",
+          "Choose A4 or Letter in Settings. Page view, Word documents and PDF exports all use that paper, so the screen matches what prints.",
+        ],
+      },
+      {
+        kind: "refined",
+        items: [
+          "Page view moves a line that would cross the end of a page to the top of the next, and scales the page to fit a smaller window instead of squeezing it.",
+          "Faster typing in page view, and a lighter start-up.",
+        ],
+      },
+      {
+        kind: "fixed",
+        items: [
+          "Text no longer runs across page breaks after switching pages.",
+          "Ctrl+Shift+H highlights selected words, or opens History when nothing is selected — it used to do both.",
+        ],
+      },
+    ],
+  },
   {
     version: "0.3.0",
     date: "November 2026",
