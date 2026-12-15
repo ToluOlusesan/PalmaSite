@@ -4,7 +4,6 @@ import { CaricatureDefs } from "@/components/canvas/ToolCaricatures";
 import { CanvasHero } from "@/components/editorial/CanvasHero";
 import { SurfacesBand } from "@/components/editorial/SurfacesBand";
 import { ChapterList } from "@/components/editorial/Chapters";
-import { FiguresBand } from "@/components/editorial/FiguresBand";
 import { ReleaseSpotlight } from "@/components/editorial/ReleaseSpotlight";
 import { Figure } from "@/components/editorial/Figure";
 import { SharedPrinciples } from "@/components/family/SharedPrinciples";
@@ -86,7 +85,6 @@ export default function CanvasPage() {
       <SurfacesBand />
       <ChapterList />
       <ProjectsBand />
-      <FiguresBand />
       <ReleaseSpotlight release={canvasReleases[0]} historyHref="/canvas/changes" />
       <SharedPrinciples />
       <ProductGet product={p} />

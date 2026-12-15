@@ -3,7 +3,6 @@ import { CaricatureDefs } from "@/components/canvas/ToolCaricatures";
 import { CanvasHero } from "@/components/editorial/CanvasHero";
 import { SurfacesBand } from "@/components/editorial/SurfacesBand";
 import { ChapterIndex, ChapterList } from "@/components/editorial/Chapters";
-import { FiguresBand } from "@/components/editorial/FiguresBand";
 import { ReleaseSpotlight } from "@/components/editorial/ReleaseSpotlight";
 import { SharedPrinciples } from "@/components/family/SharedPrinciples";
 import { ProductGet, SiblingBand } from "@/components/product/ProductGet";
@@ -26,7 +25,6 @@ export default function Home() {
       <SurfacesBand />
       <ChapterList ids={["frame", "colour"]} />
       <ChapterIndex />
-      <FiguresBand />
       <ReleaseSpotlight release={canvasReleases[0]} historyHref="/canvas/changes" />
       <SharedPrinciples />
       <ProductGet product={products.canvas} />

@@ -703,11 +703,3 @@ export const surfaces: { name: string; line: string }[] = [
   { name: "Notes", line: "The written brief, kept in the same project as the pictures." },
   { name: "Library", line: "Every project’s assets on one shelf, searchable, across the whole app." },
 ];
-
-/** Figures worth stating plainly. Each comes from the changelog. */
-export const figures: { value: string; label: string }[] = [
-  { value: "~10 ms", label: "of work per zoom step on a 300-card board, down from ~80 ms in 1.5" },
-  { value: "3840 px", label: "Behance images brought in at full size; ArtStation at 4K" },
-  { value: "1 folder", label: "per project on your own disk — no upload, no account" },
-  { value: "0", label: "subscriptions or paid tiers" },
-];
