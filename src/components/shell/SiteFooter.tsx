@@ -120,6 +120,12 @@ export function SiteFooter() {
           >
             Canvas guide
           </a>
+          <a href="/canvas/changes" className="text-[13.5px] text-muted transition-colors hover:text-ink">
+            Canvas changelog
+          </a>
+          <a href="/note/changes" className="text-[13.5px] text-muted transition-colors hover:text-ink">
+            PalmaNote changelog
+          </a>
         </nav>
 
         <p className="mt-8 text-center text-[12.5px] text-faint">

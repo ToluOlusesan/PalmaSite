@@ -47,11 +47,8 @@ export function SiteNav() {
 function NavAction({ active }: { active: ProductId | null }) {
   const cls = "pressable inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md bg-ink px-3.5 text-[12.5px] font-medium text-white hover:opacity-90 sm:px-4";
 
-  if (!active) {
-    return <Link href="/#get" className={cls}><span className="hidden sm:inline">Get the apps</span><span className="sm:hidden">Get</span></Link>;
-  }
-
-  const product = products[active];
+  // The home page leads with Canvas, so its action is Canvas's download.
+  const product = products[active ?? "canvas"];
   if (product.status === "coming-soon" && product.webUrl) {
     return <a href={product.webUrl} target="_blank" rel="noopener" className={cls}><BrowserGlyph /><span className="hidden sm:inline">Open in browser</span></a>;
   }

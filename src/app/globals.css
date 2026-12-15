@@ -155,15 +155,16 @@ body {
 
    Driven by inherited custom properties rather than
    `[data-product="note"] .display`, because a Canvas card rendered *inside*
-   the Note page (the sibling band at the foot) has to get its serif back, and
+   the Note page (the sibling band at the foot) has to get Canvas's tracking back, and
    a descendant selector can't be un-matched by a nested scope. A variable can:
    the nearest `[data-product]` ancestor wins, which is exactly the rule we
    want. */
 [data-product="canvas"] {
   --display-face: var(--font-sans);
   --display-weight: 600;
-  --display-track: -0.022em;
-  --display-track-sm: -0.014em;
+  --display-track: -0.042em;
+  --display-track-sm: -0.026em;
+  --section-track: -0.04em;
 }
 
 [data-product="note"] {
@@ -1506,5 +1507,55 @@ em {
   .tc-export,
   .tc-btn-pulse {
     animation: none;
+  }
+}
+
+/* ================================================================ Canvas 1.7
+   The Canvas pages: one sans, big semibold headlines, plain eyebrows and
+   generous space, with the app's own dark board as the one large dark
+   surface. Kept in the components layer for the same reason as the
+   mockup CSS above — unlayered rules would beat Tailwind's responsive
+   utilities. */
+@layer components {
+  /* An eyebrow above a headline: sentence case, semibold, no tracking. */
+  .kicker {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--color-muted);
+  }
+
+  .rule {
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  /* The ink band the hero board sits on. Near-black, not pure black: the
+     app's own dark canvas is #141414, so the screenshot's edge dissolves into
+     the band rather than sitting on it as a lighter rectangle. */
+  .ink-band {
+    background: #0c0c0c;
+    color: #f4f4f2;
+  }
+  .ink-band .kicker {
+    color: rgba(244, 244, 242, 0.6);
+  }
+
+  .figure-caption {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--color-faint);
+  }
+  .ink-band .figure-caption {
+    color: rgba(244, 244, 242, 0.52);
+  }
+
+  /* Big numerals, tabular so the columns line up. */
+  .figure-value {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums lining-nums;
+    letter-spacing: -0.045em;
+    line-height: 1;
   }
 }

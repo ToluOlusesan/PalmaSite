@@ -21,10 +21,16 @@ export function ProductGet({ product: p }: { product: Product }) {
           {/* This line *is* the band's heading — it was a <p> carrying display
               type, which looks right and outlines wrong: the download section
               then had no name at all for anyone navigating by heading. */}
-          <h2 className="display-sm mx-auto mt-6 max-w-[36rem] text-balance text-[clamp(1.6rem,3.6vw,2.4rem)] text-ink">
+          <h2
+            className={`mx-auto mt-6 max-w-[36rem] text-balance text-ink ${
+              p.id === "canvas"
+                ? "display text-[clamp(2.6rem,6vw,4.6rem)] leading-[1]"
+                : "display-sm text-[clamp(1.6rem,3.6vw,2.4rem)]"
+            }`}
+          >
             {available
               ? p.id === "canvas"
-                ? "Download Palma Canvas and start shaping the work."
+                ? "Start the next board."
                 : "Download PalmaNote and start with a blank page."
               : p.webUrl
                 ? `Open ${p.name} and start writing.`
@@ -65,6 +71,7 @@ export function ProductGet({ product: p }: { product: Product }) {
             )}
           </div>
           <p className="mt-6 text-[13px] text-faint">
+            {p.version ? `Version ${p.version}${p.channel ? ` ${p.channel}` : ""} · ` : ""}
             Free to use · No account · No subscription · Your work stays local
           </p>
           {/* Said here as well as in the band above, because this is the last
