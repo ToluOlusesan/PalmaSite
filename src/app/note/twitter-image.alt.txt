@@ -1,1 +1,1 @@
-PalmaNote: the headline "A simple app to write freely." above a Still being built badge, on a faint dot grid.
+PalmaNote: the headline "A writing app that does just that." above three tags: Notes, plans and drafts; Windows or your browser; Free, no account.
