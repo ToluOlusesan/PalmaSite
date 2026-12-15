@@ -18,8 +18,12 @@ export function SectionHead({
     <Reveal
       className={`max-w-[43rem] ${centered ? "mx-auto text-center" : ""} ${className}`}
     >
+      {/* Weight and tracking come from the product scope (`.display` reads
+          --display-weight; --section-track is set per product), so each product
+          keeps its own tracking. */}
       <h2
-        className="display text-[clamp(2.15rem,4.6vw,3.75rem)] font-semibold tracking-[-0.045em] text-ink"
+        className="display text-[clamp(2.15rem,4.6vw,3.75rem)] text-ink"
+        style={{ letterSpacing: "var(--section-track, -0.045em)" }}
       >
         {title}
       </h2>

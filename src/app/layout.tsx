@@ -16,6 +16,8 @@ const inter = localFont({
   display: "swap",
 });
 
+// The editorial display face for Canvas headlines (SIL OFL, bundled like
+// Inter so the build never reaches for the network).
 // Resolve the canonical site URL from the build environment so social
 // previews resolve to the right domain (og:image must be absolute). Vercel
 // exposes the production domain as `VERCEL_PROJECT_PRODUCTION_URL` and the
@@ -30,14 +32,14 @@ const SITE_URL =
       : "https://palmaboard.com");
 
 const DESCRIPTION =
-  "Free, local-first tools for designers: Palma Canvas turns references into visual direction; PalmaNote keeps notes, plans and drafts in one place. No account or subscription.";
+  "Palma Canvas is a free, local-first board for art direction: pull references in from Behance, Instagram, Pinterest and the rest, sort them into frames, read their palette and export the board as it looks. Plus PalmaNote for writing. No account or subscription.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     // The family page says the family's name; every product page appends it,
     // so a shared tab or search result always shows which house it belongs to.
-    default: `${family.name}: Free local-first tools for designers`,
+    default: `${family.name}: ${family.tagline.replace(/\.$/, "")}`,
     template: `%s · ${family.name}`,
   },
   description: DESCRIPTION,
@@ -47,6 +49,10 @@ export const metadata: Metadata = {
     "Palma Canvas",
     "PalmaNote",
     "offline moodboard app",
+    "art direction",
+    "moodboarding",
+    "Behance",
+    "Pinterest board alternative",
     "storyboard app",
     "moodboard",
     "reference board",

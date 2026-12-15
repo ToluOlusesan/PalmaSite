@@ -17,8 +17,12 @@ export const family = {
   name: "Palmaboard",
   domain: "palmaboard.com",
   maker: "Tolu Olusesan",
-  /** Said in the nav, the OG card and the hero. Keep them agreeing. */
-  tagline: "Tools for references and writing.",
+  /**
+   * Said in the home hero, the nav's title and the OG card. Keep them agreeing.
+   * A placeholder until the name and line are settled — this is the only place
+   * it is written, so swapping it is a one-line change.
+   */
+  tagline: "A quiet place to art-direct.",
   year: new Date().getFullYear(),
   /** The maker's portfolio. */
   portfolioUrl: "https://olusesantolu.com",
@@ -64,6 +68,8 @@ export type Product = {
   status: ProductStatus;
   /** Shown as the version label next to the download. */
   version?: string;
+  /** Release channel, said beside the version where it applies. */
+  channel?: "beta";
   /** A stable "latest release" permalink, so it never needs touching. */
   downloadUrl?: string;
   /**
@@ -88,22 +94,23 @@ export const products: Record<ProductId, Product> = {
     name: "Palma Canvas",
     short: "Canvas",
     href: "/canvas",
-    kicker: "For visual thinking",
+    kicker: "For art direction",
     headline: {
-      lead: "All your references,",
-      accent: "in one place",
+      lead: "An infinite board for",
+      accent: "art direction",
       tail: ".",
     },
     lede:
-      "Drop in images, video, screenshots and links. Move them around until you can see what belongs together. Frame the strongest references into directions, build a storyboard, or share the board as it stands.",
+      "Collect images, video and links on one board. Sort them into frames, link them, pick colours from them, and export the board as a PNG or PDF.",
     blurb:
-      "Keep images, video, screenshots and links together while you work out the visual direction. Move them around until you can see what belongs, then frame the strongest references into directions or a storyboard.",
+      "A board for art direction. Pull in references from anywhere, sort them into frames, and export a board you can send.",
     status: "available",
-    version: "1.5.1",
+    version: "1.7.0",
+    channel: "beta",
     downloadUrl:
       "https://github.com/ToluOlusesan/PalmaStudio/releases/latest/download/Palma-Setup.exe",
     guideUrl: "/Palma-User-Guide.pdf",
-    chip: "Windows · Free to use · No account",
+    chip: "Windows · Free · No account",
   },
   note: {
     id: "note",
@@ -172,46 +179,6 @@ export const socials: Social[] = [
   },
 ];
 
-/* ----------------------------------------------------------- the comparison
-   The one question a family page has to answer. Rows are written so the two
-   columns are genuinely different answers, never the same claim in two
-   voices — a compare table where both columns say "fast and local" teaches
-   nobody anything. */
-
-export type CompareRow = {
-  label: string;
-  canvas: string;
-  note: string;
-};
-
-export const compare: CompareRow[] = [
-  {
-    label: "Reach for it when",
-    canvas: "You need to see what a project should look, feel or become",
-    note: "You need to think through what it should say, do or become",
-  },
-  {
-    label: "The unit of work",
-    canvas: "A freeform board — infinite, zoomable and spatial",
-    note: "A linked page — focused, structured and easy to rearrange",
-  },
-  {
-    label: "What it holds",
-    canvas: "Images, video, screenshots, notes, colour swatches, frames",
-    note: "Text blocks, headings, tasks, stickies, links between pages — Word documents, and PDFs to read beside them",
-  },
-  {
-    label: "You leave with",
-    canvas: "A visual direction, moodboard, storyboard or process brief",
-    note: "A clearer thought, plan, draft or list — as a page, a Word file or a PDF",
-  },
-  {
-    label: "Where it keeps things",
-    canvas: "A project folder on your disk that you can open and inspect",
-    note: "A library file on your disk — or local browser storage on the web",
-  },
-];
-
 /* -------------------------------------------------- what both apps promise */
 
 export type PrincipleIcon = "hard-drive" | "cloud-off" | "infinity" | "user";
@@ -246,51 +213,9 @@ export const principles: Principle[] = [
   },
 ];
 
-/* ------------------------------------------------------- Canvas: the story
-   One band of animated caricatures, not two. A second grid of the same shape
-   read as a repeat of the first, and it was drawings of an app that exists —
-   CloseUpBand shows real crops of the real screenshot instead. */
-
-/** Names a caricature scene in ToolCaricatures.tsx. */
+/** Names a caricature scene in ToolCaricatures.tsx. Only "storyboard" is
+ *  drawn on the 1.7 site; the board itself is shown by real captures. */
 export type ToolId = "dump" | "focus" | "storyboard" | "export";
-
-export type Step = {
-  id: ToolId;
-  n: string;
-  title: string;
-  blurb: string;
-};
-
-export const steps: Step[] = [
-  {
-    id: "dump",
-    n: "01",
-    title: "Collect without organising first",
-    blurb:
-      "Drop images, video and screenshots onto an infinite board. Start messy; give the project structure only when the pattern begins to appear.",
-  },
-  {
-    id: "focus",
-    n: "02",
-    title: "Find the thread in frames",
-    blurb:
-      "Frame the strongest references into named directions — colour, type, material, motion, composition, or whatever the project needs — and save each one’s colours as a palette.",
-  },
-  {
-    id: "storyboard",
-    n: "03",
-    title: "Build the sequence",
-    blurb:
-      "When order matters, send references into Storyboard. Each panel can carry an action, camera move and duration.",
-  },
-  {
-    id: "export",
-    n: "04",
-    title: "Share the thinking",
-    blurb:
-      "Export a PNG or PDF, light or dark — the board as it stands, or a process brief with your notes.",
-  },
-];
 
 /* ---------------------------------------------------------------- releases
    Newest first; the section features the top entry. Keep items short and
@@ -305,11 +230,59 @@ export type ReleaseGroupKind = "new" | "refined" | "fixed";
 export type ReleaseNote = {
   version: string;
   date: string;
+  channel?: "beta";
   headline: string;
   groups: { kind: ReleaseGroupKind; items: string[] }[];
 };
 
 export const canvasReleases: ReleaseNote[] = [
+  {
+    version: "1.7.0",
+    date: "December 2026",
+    channel: "beta",
+    headline: "Links that know where they’re from, and videos that play on the board.",
+    groups: [
+      {
+        kind: "new",
+        items: [
+          "Paste a Behance, Instagram, Pinterest, ArtStation, Dribbble, YouTube, Vimeo or TikTok link and the card names the site and the author. Hover it for the title and the day you saved it.",
+          "YouTube, Vimeo, Instagram Reels, TikTok and Loom cards play right on the card. ✕ goes back to the still.",
+          "Bring in all images: right-click a link card to pull every picture from that post at the biggest size the site serves (Behance up to 3840px, ArtStation at 4K, Pinterest originals) into a masonry frame named after the post. One undo removes the lot.",
+          "Refresh preview fetches a card’s picture and details again, and upgrades link cards made before 1.7.",
+        ],
+      },
+      {
+        kind: "refined",
+        items: [
+          "Behance, ArtStation and public Instagram posts now get their real picture instead of a placeholder card.",
+          "The preview cache is capped at 1.5 GB, and previews nobody is waiting for any more are skipped.",
+          "If a site’s first answer is a consent or bot-check page, the card quietly tries again.",
+        ],
+      },
+    ],
+  },
+  {
+    version: "1.6.0",
+    date: "December 2026",
+    channel: "beta",
+    headline: "Link whole frames, and big boards that stay quick.",
+    groups: [
+      {
+        kind: "new",
+        items: [
+          "Link whole frames: drag a frame’s link dot onto a picture, a note or another frame. Frame links follow the outline as it moves and show in exports.",
+        ],
+      },
+      {
+        kind: "refined",
+        items: [
+          "Big images no longer freeze the Board or the Library: pictures show from cached previews sized to the screen, and sharpen as you zoom in. Your files are untouched.",
+          "Zooming a busy board is much lighter — on a 300-card board a zoom step went from about 80ms of work to about 10ms.",
+          "The Library opens faster and fills while it scans, and leaving a big project is quick.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.5.1",
     date: "December 2026",
@@ -379,159 +352,13 @@ export const canvasReleases: ReleaseNote[] = [
         kind: "refined",
         items: [
           "Connectors are now curves, elbows or straight lines you can bend, label, dash and reconnect.",
-          "Focus is now part of the board: existing Focus zones move onto it once, as named frames.",
+          "Frames replace the separate view for directions: existing zones move onto the board once, as named frames.",
         ],
       },
       {
         kind: "fixed",
         items: [
           "Video scrubbing works, and large files stream instead of loading whole.",
-        ],
-      },
-    ],
-  },
-  {
-    version: "1.3.4",
-    date: "September 2026",
-    headline: "Resize a selection together.",
-    groups: [
-      {
-        kind: "refined",
-        items: [
-          "Reset size now restores every selected reference in one action.",
-          "Resize a selection together while keeping each item’s proportions and spacing in step.",
-        ],
-      },
-    ],
-  },
-  {
-    version: "1.3.3",
-    date: "September 2026",
-    headline: "A calmer canvas, with a faster Library.",
-    groups: [
-      {
-        kind: "refined",
-        items: [
-          "Note text stays easier to read when you zoom out on the canvas.",
-          "The Library mounts only the references near your current scroll position, keeping large collections responsive.",
-        ],
-      },
-      {
-        kind: "fixed",
-        items: [
-          "Reset size is available from an item's context menu, including for notes.",
-        ],
-      },
-    ],
-  },
-  {
-    version: "1.3.2",
-    date: "September 2026",
-    headline: "Color direction and sharper video captures.",
-    groups: [
-      {
-        kind: "new",
-        items: [
-          "Paste links as reference cards, with a thumbnail when the source provides one.",
-          "Focus draws a distinct color palette from all the references you have placed, so you can read the project's color vibe at a glance.",
-        ],
-      },
-      {
-        kind: "refined",
-        items: ["Video controls stay comfortable to use when a large clip is viewed at a smaller canvas zoom."],
-      },
-      {
-        kind: "fixed",
-        items: ["Captured video frames now stay sharp when enlarged on the board. Existing captures use their saved full-resolution frame when it is available."],
-      },
-    ],
-  },
-  {
-    version: "1.3.1",
-    date: "September 2026",
-    headline: "A quicker way to inspect the references on your board.",
-    groups: [
-      {
-        kind: "new",
-        items: [
-          "Paste a link straight onto the Dump Board: it lands immediately as a reference card and upgrades to a thumbnail when the source provides one.",
-          "Double-click any image on the Dump Board or inside a Focus zone to open it full-size.",
-        ],
-      },
-      {
-        kind: "refined",
-        items: [
-          "Focus now shows one shared, averaged color from the references you have placed — without a separate palette workflow.",
-          "Canvas and Library previews now share the same quiet, view-only presentation.",
-        ],
-      },
-      {
-        kind: "fixed",
-        items: [
-          "Close a preview with its backdrop, the close button or Escape without disturbing the canvas beneath it.",
-        ],
-      },
-    ],
-  },
-  {
-    version: "1.3.0",
-    date: "August 2026",
-    headline: "Storyboards, frame-accurate GIFs and full-resolution saves.",
-    groups: [
-      {
-        kind: "new",
-        items: [
-          "Storyboard turns references into an ordered sequence of panels. Press Ctrl B and each selected reference lands at the end.",
-          "GIFs now play on the board with pause and scrubbing. Stop on the exact frame you need and place it back on the board as a still.",
-        ],
-      },
-      {
-        kind: "refined",
-        items: [
-          "Resize without distortion, Ctrl-drag to crop, then reposition the image inside its frame.",
-          "Six resize handles keep the opposite edge fixed, making it easier to align one card with another.",
-          "Zoom now runs from 10% to 800%, with shortcuts for fit, selection and actual size.",
-        ],
-      },
-      {
-        kind: "fixed",
-        items: [
-          "Images saved from Pinterest and other websites now arrive at full resolution, and previously unreliable clips save correctly.",
-          "Ctrl 0 and Ctrl +/− now zoom the board instead of the interface. Ctrl-scroll can no longer leave the app at the wrong scale.",
-        ],
-      },
-    ],
-  },
-  {
-    version: "1.1.6",
-    date: "July 2026",
-    headline: "More control over Focus, notes and imported references.",
-    groups: [
-      {
-        kind: "new",
-        items: [
-          "Notes can now hold checklists, so small tasks stay beside the work.",
-          "Choose exactly which Focus zones appear in an export.",
-          "Focus exports can use one zone per PDF page, including pinned notes and comments, in light or dark.",
-          "Pin a note to a Focus zone from its button or by dragging the note onto it.",
-          "Preview project images from the Trash before restoring or removing them.",
-          "Copy and paste from the canvas menu, including screenshots from the clipboard.",
-        ],
-      },
-      {
-        kind: "refined",
-        items: [
-          "Sending a reference to Focus now gives the card a clearer visual confirmation.",
-          "Connectors are curved and easier to read in dark mode.",
-          "Focus-zone comments can be recoloured and resized.",
-        ],
-      },
-      {
-        kind: "fixed",
-        items: [
-          "Images dragged from a browser are now saved into the project instead of a temporary folder.",
-          "On-canvas controls stay crisp and correctly sized at every zoom level.",
-          "Long notes scroll correctly, and the Library remains responsive with larger projects.",
         ],
       },
     ],
@@ -753,4 +580,126 @@ export const noteCaptions: NoteFeature[] = [
     blurb:
       "Park a sticky in the notes rail. It stays beside the page without entering the export or word count.",
   },
+];
+
+/* ------------------------------------------------- Canvas: the editorial
+   The 1.7 site tells Canvas as five chapters, in the order a project moves:
+   collect, frame, colour, sequence, share. Each chapter points at a real
+   capture from a working board (the "Visual Library" project) wherever the
+   app can show it, so the page is evidence rather than illustration. */
+
+export type ChapterArt =
+  | { kind: "shot"; src: string; width: number; height: number; alt: string }
+  | { kind: "links" }
+  | { kind: "storyboard" };
+
+export type Chapter = {
+  id: string;
+  n: string;
+  /** Which part of the app it lives in — the product's own names. */
+  where: string;
+  title: string;
+  body: string;
+  points: string[];
+  art: ChapterArt;
+  caption: string;
+};
+
+export const chapters: Chapter[] = [
+  {
+    id: "collect",
+    n: "01",
+    where: "Board",
+    title: "Collect references from anywhere.",
+    body: "Drop in images, video, GIFs and screenshots, or paste a link. A link becomes a card that shows the site and the author, so you always know where a reference came from.",
+    points: [
+      "Behance, Instagram, Pinterest, ArtStation, Dribbble, YouTube, Vimeo and TikTok cards show the site and the author.",
+      "Videos from YouTube, Vimeo, Reels, TikTok and Loom play on the card, where the reference sits.",
+      "Bring in all images pulls every picture from a post, at full size, into a frame named after it.",
+    ],
+    art: { kind: "links" },
+    caption: "Link cards name their source. Video cards play in place.",
+  },
+  {
+    id: "frame",
+    n: "02",
+    where: "Board",
+    title: "Sort them into frames.",
+    body: "Select references and press Ctrl G to put them in a frame. Name it, give it a colour, and lay it out as a row, a grid or masonry. Draw links between cards and frames to show which go together.",
+    points: [
+      "Row, Grid, Masonry or free layouts, and frames that resize from their own edges.",
+      "Links curve, bend, take a label, and attach to a whole frame’s outline.",
+      "Labels for bare type on the board, notes in paper, ink and six marker colours.",
+    ],
+    art: {
+      kind: "shot",
+      src: "/site/frames-1.7.jpg",
+      width: 1760,
+      height: 760,
+      alt: "Two frames on a dark Palma board, a five-picture frame linked by a labelled connector and a twelve-picture masonry frame called Data and Chips",
+    },
+    caption: "Two frames and a labelled link, from the Visual Library board.",
+  },
+  {
+    id: "colour",
+    n: "03",
+    where: "Board",
+    title: "Pick colours from your references.",
+    body: "Select a picture or a frame and its palette appears underneath. Click a colour to save it as a swatch. Swatches go into a palette frame next to the picture, with the hex under each.",
+    points: [
+      "A frame’s palette combines every picture inside it.",
+      "The eyedropper in the dock (press I) samples any pixel on screen, inside Palma or not.",
+      "Double-click a swatch to copy its hex.",
+    ],
+    art: {
+      kind: "shot",
+      src: "/site/palette-1.7.jpg",
+      width: 1320,
+      height: 980,
+      alt: "A selected masonry frame of blue and violet chip renders, with the frame toolbar above it and a row of six palette colours below",
+    },
+    caption: "A selected frame with its palette underneath.",
+  },
+  {
+    id: "sequence",
+    n: "04",
+    where: "Storyboard · Notes",
+    title: "Build a storyboard.",
+    body: "Select references and press Ctrl B to send them to Storyboard. Each one becomes the next panel, in the project’s aspect ratio, with fields for the action, the camera move and the duration.",
+    points: [
+      "16:9, 2.39:1, 4:3, 1:1, 4:5 or 9:16, set once for every panel.",
+      "The running time adds up in the header as you go.",
+      "Notes keeps the written brief beside the board, in the same project.",
+    ],
+    art: { kind: "storyboard" },
+    caption: "Storyboard: numbered panels with an action, a camera move and a duration.",
+  },
+  {
+    id: "share",
+    n: "05",
+    where: "Export",
+    title: "Export the board.",
+    body: "Export the whole board or a single frame as a PNG or PDF, at 1× or 2×, in light or dark. Frames, labels, links and swatches are drawn exactly as they sit on the board.",
+    points: [
+      "A Process Brief gathers your Storyboard, your Notes and the whole board into one PDF.",
+      "Light or dark output, whatever theme you work in.",
+      "Every project is a folder on your disk that you can open and back up.",
+    ],
+    art: {
+      kind: "shot",
+      src: "/site/export-1.7.jpg",
+      width: 900,
+      height: 800,
+      alt: "Palma’s Export dialog: export the Board as PNG or PDF, at 1× or 2×, with a light or dark output theme",
+    },
+    caption: "Export the board, a frame or a Process Brief.",
+  },
+];
+
+/** The project's surfaces, in the app's own words. */
+export const surfaces: { name: string; line: string }[] = [
+  { name: "Board", line: "The infinite canvas: references, frames, links, labels, notes and swatches." },
+  { name: "Storyboard", line: "Panels in sequence, with an action, camera move and duration for each." },
+  { name: "Notes", line: "The written brief, kept in the same project as the pictures." },
+  { name: "Library", line: "Every project’s assets on one shelf, searchable, across the whole app." },
 ];

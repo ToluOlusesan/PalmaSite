@@ -22,14 +22,6 @@ const CW = W - SBW; // content width
 
 const SERIF = { fontFamily: "var(--font-serif)" } as CSSProperties;
 
-/* Insert-tool accent colours, matching the app toolbar. */
-const TOOL = {
-  image: "#f97316",
-  video: "#ef4444",
-  pencil: "#ec4899",
-  comment: "#8b5cf6",
-} as const;
-
 /* Phosphor (regular, plus two fill) icon paths, 256×256, inlined. */
 const IC = {
   plus:
@@ -128,7 +120,7 @@ function Sidebar() {
       <PIcon d={IC.stack} x={8} y={41} size={6.4} op={0.5} />
       <text x="18" y="46.2" fontSize="5.2" fill={INK} fillOpacity="0.62">Library</text>
 
-      <text x="8" y="64" fontSize="4.3" fontWeight="600" letterSpacing="0.6" fill={INK} fillOpacity="0.38">RECENT</text>
+      <text x="8" y="64" fontSize="4.3" fontWeight="600" letterSpacing="0.6" fill={INK} fillOpacity="0.38">ALL PROJECTS</text>
       <rect x="4" y="69" width={SBW - 8} height="11" rx="3" fill={INK} fillOpacity="0.06" />
       <rect x="8" y="71.8" width="5" height="5" rx="1.8" fill="#f59e0b" />
       <text x="17" y="76.2" fontSize="5.2" fill={INK} fillOpacity="0.95">On my Way</text>
@@ -161,11 +153,12 @@ function TopBar() {
 
 type TabId = "dump" | "focus" | "storyboard" | "scratchpad";
 
-const TAB_DEFS: Record<TabId, { x: number; label: string; w: number }> = {
-  dump: { x: CX0 + 10, label: "Dump Board", w: 36 },
-  focus: { x: CX0 + 54, label: "Focus", w: 19 },
-  storyboard: { x: CX0 + 81, label: "Storyboard", w: 35 },
-  scratchpad: { x: CX0 + 124, label: "Notes", w: 19 },
+/* The app's three project views since 1.4: Board, Storyboard, Notes. The old
+   scenes that still pass "focus" simply get no highlighted tab. */
+const TAB_DEFS: Partial<Record<TabId, { x: number; label: string; w: number }>> = {
+  dump: { x: CX0 + 10, label: "Board", w: 18 },
+  storyboard: { x: CX0 + 37, label: "Storyboard", w: 35 },
+  scratchpad: { x: CX0 + 81, label: "Notes", w: 19 },
 };
 
 function Tabs({ active }: { active: TabId }) {
@@ -175,6 +168,7 @@ function Tabs({ active }: { active: TabId }) {
       <line x1={CX0} y1="33" x2={W} y2="33" stroke={INK} strokeOpacity="0.07" />
       {(Object.keys(TAB_DEFS) as Array<keyof typeof TAB_DEFS>).map((k) => {
         const t = TAB_DEFS[k];
+        if (!t) return null;
         const on = k === active;
         return (
           <g key={k}>
@@ -185,34 +179,6 @@ function Tabs({ active }: { active: TabId }) {
           </g>
         );
       })}
-    </g>
-  );
-}
-
-/** A toolbar tool button — squircle + Phosphor glyph. `active` fills it dark;
-    `color` tints the glyph (insert tools), otherwise it's neutral ink. */
-function TBtn({ x, d, active = false, color = INK }: { x: number; d: string; active?: boolean; color?: string }) {
-  return (
-    <g>
-      <rect x={x} y="35" width="11" height="11" rx="3.4" fill={INK} fillOpacity={active ? 1 : 0.04} stroke={INK} strokeOpacity={active ? 0 : 0.1} strokeWidth="0.7" />
-      <PIcon d={d} x={x + 2.1} y={37.1} size={6.9} op={active ? 1 : color === INK ? 0.6 : 0.95} fill={active ? CANVAS : color} />
-    </g>
-  );
-}
-
-/** The Dump-Board action toolbar — select/hand, then the coloured insert tools. */
-function BoardToolbar() {
-  return (
-    <g>
-      <rect x={CX0} y="33" width={CW} height="15" fill={BAR} />
-      <line x1={CX0} y1="48" x2={W} y2="48" stroke={INK} strokeOpacity="0.07" />
-      <TBtn x={CX0 + 8} d={IC.cursor} active />
-      <TBtn x={CX0 + 23} d={IC.hand} />
-      <line x1={CX0 + 39} y1="36.5" x2={CX0 + 39} y2="44.5" stroke={INK} strokeOpacity="0.1" />
-      <TBtn x={CX0 + 44} d={IC.image} color={TOOL.image} />
-      <TBtn x={CX0 + 59} d={IC.video} color={TOOL.video} />
-      <TBtn x={CX0 + 74} d={IC.pencil} color={TOOL.pencil} />
-      <TBtn x={CX0 + 89} d={IC.chat} color={TOOL.comment} />
     </g>
   );
 }
@@ -242,326 +208,13 @@ export function CaricatureDefs() {
   );
 }
 
-/* ----------------------------------------------------------------- pieces */
-
-function Thumb({
-  x,
-  y,
-  w,
-  h,
-  fill = "#d9d9d9",
-  src,
-  ...g
-}: { x: number; y: number; w: number; h: number; fill?: string; src?: string } & GProps) {
-  if (src) {
-    const pat = `tc-img-${x}-${y}-${w}-${h}`;
-    return (
-      <g {...g}>
-        <pattern id={pat} patternUnits="userSpaceOnUse" x={x} y={y} width={w} height={h}>
-          <image href={src} x={0} y={0} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
-        </pattern>
-        <rect x={x} y={y} width={w} height={h} rx="7" fill={`url(#${pat})`} stroke={INK} strokeOpacity="0.12" />
-      </g>
-    );
-  }
-  return (
-    <g {...g}>
-      <rect x={x} y={y} width={w} height={h} rx="7" fill={fill} stroke={INK} strokeOpacity="0.12" />
-      <circle cx={x + w * 0.64} cy={y + h * 0.4} r={Math.min(w, h) * 0.18} fill="#fff" fillOpacity="0.22" />
-      <rect x={x + w * 0.14} y={y + h * 0.62} width={w * 0.4} height={Math.max(3, h * 0.1)} rx="2" fill="#000" fillOpacity="0.09" />
-    </g>
-  );
-}
-
-function NoteCard({
-  x,
-  y,
-  w,
-  h,
-  lines = 4,
-  ...g
-}: { x: number; y: number; w: number; h: number; lines?: number } & GProps) {
-  const fracs = [0.82, 0.64, 0.9, 0.52, 0.7].slice(0, lines);
-  return (
-    <g {...g}>
-      <rect x={x} y={y} width={w} height={h} rx="7" fill={CARD} stroke={INK} strokeOpacity="0.12" />
-      {fracs.map((f, i) => (
-        <rect key={i} x={x + 10} y={y + 12 + i * 9} width={(w - 20) * f} height="3.6" rx="1.8" fill={INK} fillOpacity={0.5 - i * 0.07} />
-      ))}
-    </g>
-  );
-}
-
-/* Board connectors are drawn tip-less — just soft hairlines linking the cards.
-   The arrowhead marker is intentionally dropped across every scene. */
-function Arrow({ d }: { d: string }) {
-  return <path d={d} fill="none" stroke={INK} strokeOpacity="0.24" strokeWidth="1.2" strokeLinecap="round" />;
-}
-
-/* A hand-drawn annotation: a small paper label with a serif caption and
-   a pencil arrow curving out to a point on the scene. Monochrome — the paper-
-   native reinterpretation of the reference sites' mascot pointers (no colour, no
-   collaborator faces). Fades in on a loop via .tc-anno. */
-function AnnoTag({
-  x,
-  y,
-  w,
-  text,
-  tx,
-  ty,
-  rot = -3,
-  bow = 6,
-  delay = 0,
-}: {
-  x: number;
-  y: number;
-  w: number;
-  text: string;
-  /** arrow tip */
-  tx: number;
-  ty: number;
-  rot?: number;
-  /** sideways bow of the arrow curve */
-  bow?: number;
-  delay?: number;
-}) {
-  const h = 13;
-  const cx = x + w / 2;
-  const cy = y + h / 2;
-  // arrow springs from the label edge nearest the target, curves to the tip
-  const sx = cx;
-  const sy = ty > cy ? y + h : y;
-  const mx = (sx + tx) / 2 + bow;
-  const my = (sy + ty) / 2;
-  const ang = Math.atan2(ty - my, tx - mx);
-  const bl = 4;
-  return (
-    <g className="tc-anno" style={{ animationDelay: `${delay}s` } as CSSProperties}>
-      <path d={`M${sx} ${sy} Q ${mx} ${my} ${tx} ${ty}`} fill="none" stroke={INK} strokeOpacity="0.45" strokeWidth="0.9" strokeLinecap="round" />
-      <path
-        d={`M${tx} ${ty} L${tx + bl * Math.cos(ang + 2.5)} ${ty + bl * Math.sin(ang + 2.5)} M${tx} ${ty} L${tx + bl * Math.cos(ang - 2.5)} ${ty + bl * Math.sin(ang - 2.5)}`}
-        fill="none"
-        stroke={INK}
-        strokeOpacity="0.45"
-        strokeWidth="0.9"
-        strokeLinecap="round"
-      />
-      <g transform={`rotate(${rot} ${cx} ${cy})`}>
-        <rect x={x} y={y} width={w} height={h} rx="3" fill={BAR} stroke={INK} strokeOpacity="0.5" strokeWidth="0.7" />
-        <text x={cx} y={cy + 0.3} fontSize="5.6" textAnchor="middle" dominantBaseline="central" fill={INK} fillOpacity="0.82" style={{ fontFamily: "var(--font-serif)", fontStyle: "normal" }}>
-          {text}
-        </text>
-      </g>
-    </g>
-  );
-}
-
-/** The 1.1.5 hover pill that appears on a Dump-Board image: a dark capsule with
-    the focus crosshair + label. Rises in via .tc-pill as if the image is hovered. */
-function SendToFocusPill({ x, y }: { x: number; y: number }) {
-  const w = 41;
-  const h = 12;
-  return (
-    <g className="tc-fx tc-pill">
-      <rect x={x} y={y} width={w} height={h} rx={h / 2} fill={INK} />
-      <PIcon d={IC.crosshair} x={x + 4} y={y + 2.6} size={6.8} op={1} fill={CANVAS} />
-      <text x={x + 14.5} y={y + h / 2 + 0.3} fontSize="5.4" dominantBaseline="central" fill={CANVAS}>
-        Focus
-      </text>
-    </g>
-  );
-}
-
-/** A Focus zone — a labelled container with a coloured outline. */
-function ZoneFrame({
-  x,
-  y,
-  w,
-  h,
-  label,
-  accent,
-  children,
-}: { x: number; y: number; w: number; h: number; label: string; accent: string } & GProps) {
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx="9" fill={accent} fillOpacity="0.04" stroke={accent} strokeOpacity="0.55" strokeWidth="0.6" />
-      <circle cx={x + 9} cy={y + 11} r="1.6" fill={accent} fillOpacity="0.9" />
-      <text x={x + 14} y={y + 13} fontSize="5" fontWeight="500" letterSpacing="0.4" fill={accent} fillOpacity="0.85">
-        {label.toUpperCase()}
-      </text>
-      {children}
-    </g>
-  );
-}
-
-/* ------------------------------------------------------------------- 1 Dump */
-function DumpScene() {
-  return (
-    <svg {...svgProps} aria-label="Images and notes dropped onto the Palma dump board">
-      <Sidebar />
-      <ContentCanvas top={48} />
-      <TopBar />
-      <Tabs active="dump" />
-      <BoardToolbar />
-
-      {/* connectors linking the cards, edge to edge */}
-      <Arrow d="M172 96 C 192 98, 200 110, 217 112" />
-      <Arrow d="M322 100 C 334 98, 340 95, 349 94" />
-      <Arrow d="M306 196 C 324 196, 330 182, 343 180" />
-      <Thumb x={80} y={66} w={92} h={60} src="/site/1.png" />
-      <NoteCard x={84} y={142} w={94} h={62} />
-      <Thumb x={218} y={78} w={104} h={74} src="/site/2.png" />
-      <Thumb x={350} y={62} w={82} h={58} src="/site/3.png" className="tc-fx tc-drop" />
-      <Thumb x={344} y={138} w={104} h={72} src="/site/4.png" />
-      <NoteCard x={210} y={172} w={96} h={52} lines={3} className="tc-fx tc-drop" style={{ animationDelay: "2.4s" } as CSSProperties} />
-
-      {/* 1.1.5 — the hover "Send to Focus" pill on an image, called out by a
-          paper annotation tag */}
-      <SendToFocusPill x={277} y={82} />
-      <AnnoTag x={286} y={52} w={58} text="Send to Focus" tx={288} ty={82} rot={-4} bow={-8} delay={0.5} />
-    </svg>
-  );
-}
-
-/* --------------------------------------------------------------- 2 Comments */
-function FocusScene() {
-  const zoneThumbs = (zx: number, srcs: string[]) =>
-    srcs.map((src, i) => <Thumb key={i} x={zx + 8} y={62 + i * 63} w={92} h={56} src={src} />);
-  return (
-    <svg {...svgProps} aria-label="References sorted into colour, texture and motion zones on the Focus board">
-      <Sidebar />
-      <ContentCanvas top={33} />
-      <TopBar />
-      <Tabs active="focus" />
-
-      {/* Colour zone is the anchor; Texture and Motion nudge aside on a loop —
-          the 1.1.5 cascade that keeps zones from ever overlapping. */}
-      <ZoneFrame x={72} y={44} w={108} h={212} label="Colour" accent="#f97316">
-        {zoneThumbs(72, ["/site/1.png", "/site/2.png", "/site/3.png"])}
-      </ZoneFrame>
-
-      <g className="tc-cascade">
-        <ZoneFrame x={188} y={44} w={108} h={212} label="Texture" accent="#14b8a6">
-          {zoneThumbs(188, ["/site/4.png", "/site/5.png", "/site/6.png"])}
-        </ZoneFrame>
-      </g>
-
-      <g className="tc-cascade" style={{ animationDelay: "0.18s" } as CSSProperties}>
-        <ZoneFrame x={304} y={44} w={108} h={212} label="Motion" accent="#8b5cf6">
-          <Thumb x={312} y={62} w={92} h={56} src="/site/7.png" />
-          <Thumb x={312} y={125} w={92} h={56} src="/site/8.png" />
-          <Thumb x={312} y={188} w={92} h={56} fill="#dedede" />
-          {/* the queued item slides out of the Queue into the empty slot */}
-          <Thumb
-            className="tc-fx tc-gather"
-            style={{ "--fx": "76px", "--fy": "-52px", "--fr": "4deg" } as CSSProperties}
-            x={312}
-            y={188}
-            w={92}
-            h={56}
-            src="/site/untitled.png"
-          />
-        </ZoneFrame>
-      </g>
-
-      {/* Queue rail — the placed item fades out of the queue as it lands */}
-      <g>
-        <rect x={416} y={33} width={64} height={H - 33} fill="#ececec" />
-        <line x1={416} y1={33} x2={416} y2={H} stroke={INK} strokeOpacity="0.08" />
-        <text x={424} y={48} fontSize="4.6" fontWeight="600" letterSpacing="0.7" fill={INK} fillOpacity="0.42">QUEUE</text>
-        <Thumb x={424} y={54} w={48} h={36} src="/site/Tenebris.png" opacity={0.5} />
-        <Thumb x={424} y={96} w={48} h={36} src="/site/Eve.jpg" opacity={0.5} />
-        <Thumb className="tc-qout" x={424} y={138} w={48} h={36} src="/site/untitled.png" />
-      </g>
-
-      <AnnoTag x={150} y={256} w={40} text="no overlap" tx={184} ty={232} rot={-3} bow={-5} delay={0.8} />
-    </svg>
-  );
-}
-
-/* ------------------------------------------------------------- 5 Scratchpad */
-function ExportScene() {
-  const DW = 248;
-  const DH = 188;
-  const DX = (W - DW) / 2; // centred horizontally
-  const DY = (H - DH) / 2; // centred vertically
-  const PAD = 16;
-  const menuRow = (y: number, label: string, on = false) => (
-    <g>
-      {on && <rect x={DX + PAD} y={y - 9.5} width={DW - PAD * 2} height="14" rx="3.5" fill={INK} fillOpacity="0.07" />}
-      <text x={DX + PAD + 8} y={y} fontSize="6.4" fill={INK} fillOpacity={on ? 0.95 : 0.5} style={on ? SERIF : undefined}>
-        {label}
-      </text>
-      {on && (
-        <path
-          d={`M${DX + DW - PAD - 10} ${y - 2.6} l2.2 2.6 l4.6 -5.6`}
-          fill="none"
-          stroke={INK}
-          strokeOpacity="0.8"
-          strokeWidth="1.3"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
-    </g>
-  );
-  return (
-    <svg {...svgProps} aria-label="Exporting a process brief from the Export dialog">
-      {/* plain surface — the modal is the whole subject now */}
-      <rect x="0" y="0" width={W} height={H} fill={CANVAS} />
-      <rect x="0" y="0" width={W} height={H} fill="url(#tc-dots)" />
-
-      {/* Export dialog — scaled up about the frame centre so it fills the card
-          (it's already centred, so a uniform scale keeps it put) */}
-      <g transform={`translate(${W / 2} ${H / 2}) scale(1.32) translate(${-W / 2} ${-H / 2})`}>
-        <g className="tc-fx-b tc-rise-modal">
-        {/* soft drop shadow */}
-        <rect x={DX} y={DY + 4} width={DW} height={DH} rx="12" fill={INK} fillOpacity="0.08" />
-        <rect x={DX} y={DY} width={DW} height={DH} rx="12" fill={BAR} stroke={INK} strokeOpacity="0.14" />
-
-        <text x={DX + PAD} y={DY + 22} fontSize="10.5" fill={INK} style={SERIF}>Export</text>
-        <path d={`M${DX + DW - 22} ${DY + 14} l8 8 m0 -8 l-8 8`} stroke={INK} strokeOpacity="0.35" strokeWidth="1.1" strokeLinecap="round" />
-
-        <text x={DX + PAD} y={DY + 42} fontSize="6" fill={INK} fillOpacity="0.5">What to export</text>
-
-        {/* the field (open) */}
-        <rect x={DX + PAD} y={DY + 47} width={DW - PAD * 2} height="17" rx="5" fill={INK} fillOpacity="0.03" stroke={INK} strokeOpacity="0.14" />
-        <text x={DX + PAD + 8} y={DY + 59} fontSize="7" fill={INK} style={SERIF}>Process Brief</text>
-        <path d={`M${DX + DW - PAD - 10} ${DY + 59} l3.4 -3.8 l3.4 3.8`} fill="none" stroke={INK} strokeOpacity="0.5" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-
-        {/* open menu */}
-        <rect x={DX + PAD - 4} y={DY + 68} width={DW - (PAD - 4) * 2} height="49" rx="6" fill={BAR} stroke={INK} strokeOpacity="0.1" />
-        {menuRow(DY + 82, "Dump Board")}
-        {menuRow(DY + 97, "Focus Board")}
-        {menuRow(DY + 112, "Process Brief", true)}
-
-        {/* Light / Dark output toggle */}
-        <text x={DX + PAD} y={DY + 140} fontSize="6" fill={INK} fillOpacity="0.5">Output</text>
-        <g>
-          <rect x={DX + DW - PAD - 100} y={DY + 131} width={100} height="15" rx="7.5" fill={INK} fillOpacity="0.05" stroke={INK} strokeOpacity="0.12" />
-          <text x={DX + DW - PAD - 75} y={DY + 141} fontSize="6" textAnchor="middle" fill={INK} fillOpacity="0.55">Light</text>
-          <rect x={DX + DW - PAD - 50} y={DY + 131} width={50} height="15" rx="7.5" fill={INK} />
-          <text x={DX + DW - PAD - 25} y={DY + 141} fontSize="6" textAnchor="middle" fill={CANVAS}>Dark</text>
-        </g>
-
-        {/* Export button */}
-        <g className="tc-fx tc-btn-pulse">
-          <rect x={DX + DW - PAD - 62} y={DY + 158} width={62} height="17" rx="8.5" fill={INK} />
-          <text x={DX + DW - PAD - 31} y={DY + 169} fontSize="6.6" textAnchor="middle" fill={CANVAS}>Export</text>
-        </g>
-      </g>
-      </g>
-    </svg>
-  );
-}
-
 /* ---------------------------------------------------------- 4 Storyboard */
 /* A miniature of the real Storyboard: the module's own toolbar (panel count,
    runtime, the FRAME and SIZE segmented controls, Add panel), then the
    reflowing grid of fixed-aspect panels — each numbered, each carrying its
    action, camera move and duration, with an empty hatched slot waiting at the
    end. The fifth panel drops into place on a loop: that is exactly what Ctrl B
-   does, since a shot sent from the Dump Board lands as the next in sequence. */
+   does, since a shot sent from the Board lands as the next in sequence. */
 
 const SB_PW = 124; // panel frame width
 const SB_PH = 70; // 16:9 of the above
@@ -589,7 +242,7 @@ function SbChip({ x, w, label, on = false }: { x: number; w: number; label: stri
   );
 }
 
-/** The Storyboard's own toolbar row, sitting where the Dump Board's tools do. */
+/** The Storyboard's own toolbar row, sitting where the Board's tools do. */
 function StoryboardToolbar() {
   // Frame chips are laid out left to right; widths track the label lengths so
   // the row reads as the real control rather than evenly-cut boxes.
@@ -782,7 +435,7 @@ function StoryboardScene() {
         duration="2.0 s"
       />
 
-      {/* the incoming shot — Ctrl B on the Dump Board lands it as the next
+      {/* the incoming shot — Ctrl B on the Board lands it as the next
           panel, so it drops into the slot rather than fading in place */}
       <SbPanel
         x={SB_COLS[1]}
@@ -801,15 +454,15 @@ function StoryboardScene() {
   );
 }
 
-const scenes: Record<ToolId, () => React.ReactElement> = {
-  dump: DumpScene,
-  focus: FocusScene,
+// Only the Storyboard is still drawn: the Board, palette and export are shown
+// as real screenshots now.
+const scenes: Partial<Record<ToolId, () => React.ReactElement>> = {
   storyboard: StoryboardScene,
-  export: ExportScene,
 };
 
 export function ToolCaricature({ id }: { id: ToolId }) {
   const Scene = scenes[id];
+  if (!Scene) return null;
   return (
     <div className="tc absolute inset-0">
       <Scene />
